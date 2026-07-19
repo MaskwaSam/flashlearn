@@ -1,0 +1,27 @@
+{
+  "name": "flashlearn",
+  "version": "0.1.0",
+  "description": "A local MCP server and web study dashboard for Leitner flashcards.",
+  "type": "module",
+  "bin": {
+    "flashlearn-mcp": "./src/mcp-server.js",
+    "flashlearn-web": "./src/web-server.js"
+  },
+  "scripts": {
+    "mcp": "node src/mcp-server.js",
+    "web": "node src/web-server.js",
+    "start": "node src/web-server.js",
+    "test": "node --test",
+    "test:ui": "playwright test",
+    "smoke:mcp": "node scripts/smoke-mcp.mjs",
+    "smoke:web": "node scripts/smoke-web.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.61.0"
+  },
+  "private": true
+}

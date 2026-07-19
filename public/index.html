@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FlashLearn</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>FlashLearn</h1>
+        <p id="dataFile"></p>
+      </div>
+      <div class="topbar-actions">
+        <select id="deckSelect" aria-label="Deck"></select>
+        <select id="categorySelect" aria-label="Category">
+          <option value="">All categories</option>
+        </select>
+        <label class="toggle">
+          <input id="allCardsToggle" type="checkbox">
+          <span>All cards</span>
+        </label>
+        <button id="backupButton" type="button" aria-label="Backup JSON" title="Backup JSON">Backup</button>
+        <button id="exportCsvButton" type="button" aria-label="Export CSV" title="Export CSV">CSV</button>
+        <button id="refreshButton" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel dashboard-panel">
+        <div class="panel-heading">
+          <h2>Deck Progress</h2>
+          <button id="startStudyButton" type="button">Start Study</button>
+        </div>
+        <div id="summaryStrip" class="summary-strip"></div>
+        <div class="filter-strip" aria-label="Filters">
+          <label class="switch">
+            <input id="dueOnlyToggle" type="checkbox">
+            <span>Due only</span>
+          </label>
+          <label class="switch">
+            <input id="hideMasteredToggle" type="checkbox" checked>
+            <span>Hide mastered</span>
+          </label>
+          <label class="switch">
+            <input id="focusModeToggle" type="checkbox">
+            <span>Practice focus</span>
+          </label>
+          <label class="switch">
+            <input id="hideEmptyDecksToggle" type="checkbox">
+            <span>Hide empty decks</span>
+          </label>
+          <label class="switch">
+            <input id="showArchivedToggle" type="checkbox">
+            <span>Show archived</span>
+          </label>
+        </div>
+        <div class="visual-grid">
+          <div class="visual-panel">
+            <div class="visual-heading">
+              <h3>Practice Heatmap</h3>
+              <span id="practiceStreak" class="pill">0 day streak</span>
+            </div>
+            <div id="heatmapStats" class="heatmap-stats"></div>
+            <div id="dailyPractice" class="practice-rhythm"></div>
+          </div>
+          <div class="visual-panel">
+            <div class="visual-heading">
+              <h3>Card Categories</h3>
+              <span id="categoryCount" class="pill">0 categories</span>
+            </div>
+            <div id="categoryVisuals" class="category-cloud"></div>
+          </div>
+        </div>
+        <div id="deckProgress" class="deck-grid"></div>
+      </section>
+
+      <section class="panel study-panel">
+        <div class="panel-heading">
+          <h2>Study</h2>
+          <span id="studyCount" class="pill">0 cards</span>
+        </div>
+        <div id="studyCard" class="study-card">
+          <p class="empty-state">Create a deck and add cards to begin.</p>
+        </div>
+        <div class="study-actions">
+          <button id="revealButton" type="button">Reveal</button>
+          <button id="forgotButton" type="button">Forgot</button>
+          <button id="rememberedButton" type="button">Remember</button>
+          <button id="skipButton" type="button">Skip</button>
+          <button id="manualPromoteButton" type="button">Promote</button>
+          <button id="manualDemoteButton" type="button">Demote</button>
+        </div>
+      </section>
+
+      <section class="panel form-panel">
+        <div class="panel-heading">
+          <h2>Add Deck</h2>
+        </div>
+        <form id="deckForm" class="stack">
+          <input id="deckName" name="name" placeholder="Deck name" autocomplete="off" required>
+          <input id="deckDescription" name="description" placeholder="Description" autocomplete="off">
+          <input id="deckIntervals" name="intervals" placeholder="Intervals: 0,1,2,4,7,14,30" autocomplete="off">
+          <button type="submit">Add Deck</button>
+        </form>
+      </section>
+
+      <section class="panel form-panel">
+        <div class="panel-heading">
+          <h2>Deck Settings</h2>
+          <span id="deckArchivedState" class="pill">Active</span>
+        </div>
+        <form id="deckSettingsForm" class="stack">
+          <input id="selectedDeckName" name="selectedDeckName" placeholder="Selected deck name" autocomplete="off">
+          <input id="selectedDeckDescription" name="selectedDeckDescription" placeholder="Selected deck description" autocomplete="off">
+          <input id="selectedDeckIntervals" name="selectedDeckIntervals" placeholder="Intervals: 0,1,2,4,7,14,30" autocomplete="off">
+          <div class="button-row">
+            <button id="saveDeckButton" type="submit">Save Deck</button>
+            <button id="archiveDeckButton" class="secondary" type="button">Archive</button>
+            <button id="deleteDeckButton" class="danger" type="button">Delete</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel form-panel">
+        <div class="panel-heading">
+          <h2>Add Card</h2>
+        </div>
+        <form id="cardForm" class="stack">
+          <textarea id="cardFront" name="front" placeholder="Front" required></textarea>
+          <textarea id="cardBack" name="back" placeholder="Back" required></textarea>
+          <input id="cardTags" name="tags" placeholder="Tags" autocomplete="off">
+          <button type="submit">Add Card</button>
+        </form>
+      </section>
+
+      <section class="panel library-panel">
+        <div class="panel-heading">
+          <h2>Cards</h2>
+          <input id="cardSearch" type="search" placeholder="Search cards" autocomplete="off">
+        </div>
+        <div class="library-filters">
+          <select id="boxFilter" aria-label="Box filter">
+            <option value="">All boxes</option>
+          </select>
+          <select id="dueRangeFilter" aria-label="Due date filter">
+            <option value="">Any due date</option>
+            <option value="overdue">Due now</option>
+            <option value="today">Due today</option>
+            <option value="week">Due next 7 days</option>
+            <option value="future">Future due</option>
+          </select>
+          <select id="masteredFilter" aria-label="Mastered filter">
+            <option value="">Any mastery</option>
+            <option value="false">Not mastered</option>
+            <option value="true">Mastered</option>
+          </select>
+          <input id="reviewMinFilter" type="number" min="0" placeholder="Min reviews">
+          <input id="reviewMaxFilter" type="number" min="0" placeholder="Max reviews">
+        </div>
+        <div id="cardLibrary" class="card-list"></div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

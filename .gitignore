@@ -1,0 +1,14 @@
+.DS_Store
+node_modules/
+data/*.json
+data/*.json.*.tmp
+data/*.json.lock/
+data/*.json.lock.recovery/
+data/*.json.lock.stale-*/
+!data/.gitkeep
+coverage/
+.playwright-data/
+playwright-report/
+test-results/
+.env
+*.log
